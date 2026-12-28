@@ -1,12 +1,6 @@
 Examination – Databaser: Case A – Djurkliniken Tassen
 Detta projekt är en relationsdatabas i SQL Server (dbo) för Djurkliniken Tassen. Målet med databasen är att ersätta manuella anteckningar och lösa listor med en säker, normaliserad databas (3NF) och rollbaserad behörighet som håller ordning på ägare, djur, veterinärer, specialiteter, behandlingar, besök och journalanteckningar.
  
-Snabbmeny
-1. Hur man kör SQL-skripten
-2. Slutligt ER-diagram och kort om tabellerna
-3. Ändringar och antaganden efter muntlig redovisning
-4. Säkerhet och personuppgifter
-5. Reflektion (VG)
 1. Hur man kör SQL-skripten
 01_create.sql – Skapar databasen och alla 9 normaliserade tabeller (3NF), nycklar och regler (idempotent).
 02_seed.sql – Lägger in start- och testdata i alla tabeller (idempotent).
@@ -24,6 +18,7 @@ Behandling – Sparar behandlingstyper och Standardpris.
 Besok – Sparar bokade och genomförda besök, datum/tid (BesoksdatumTid), status, djur och veterinär.
 BesokBehandling – Kopplingstabell mellan besök och utförda behandlingar, inklusive PrisVidBesok.
 Journalanteckning – Fristående tabell för journalanteckningar kopplad till Besok och Veterinar med automatisk tidsstämpel (SkapadDatum).
+
 3. Ändringar och antaganden efter muntlig redovisning
 Komplettering efter muntlig redovisning (Journalanteckning)
 I samband med den muntliga redovisningen och genomgången av modellen valde jag att bryta ut Journalanteckning till en egen tabell i stället för att behålla den i Besok.
@@ -32,6 +27,7 @@ Så löste jag det: En fristående tabell Journalanteckning kopplad till Besok o
 Behörighetsstyrning: En egen tabell gör det enkelt att med DENY blockera receptionen från journalanteckningar utan att hindra dem från att hantera bokningar.
 Övriga antaganden
 Historisk prissättning: PrisVidBesok sparas i BesokBehandling så att äldre kvitton och summeringar inte ändras retroaktivt om Behandling.Standardpris uppdateras i framtiden.
+
 4. Säkerhet och personuppgifter
 Känsliga uppgifter i databasen
 Tabeller med kunduppgifter, patientdata och journaler ska inte vara öppna för alla:
